@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ER Diagram - ระบบยืมคืนหนังสือ</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 40px;
+        background-color: #f8f9fa;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .container {
+        background-color: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        max-width: 1000px;
+        width: 100%;
+      }
+      h1 {
+        text-align: center;
+        color: #1565c0;
+        margin-bottom: 10px;
+      }
+      p.subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 40px;
+      }
+      .mermaid {
+        display: flex;
+        justify-content: center;
+        font-size: 18px; /* เพิ่มขนาดตัวอักษรใน diagram */
+      }
+      .instructions {
+        margin-top: 40px;
+        padding: 20px;
+        background-color: #e3f2fd;
+        border-left: 4px solid #1565c0;
+        border-radius: 4px;
+        color: #0d47a1;
+      }
+    </style>
+    <!-- นำเข้า Mermaid.js -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "default",
+        er: {
+          diagramPadding: 40,
+          layoutDirection: "TB",
+          minEntityWidth: 150,
+          minEntityHeight: 100,
+          entityPadding: 25,
+          stroke: "gray",
+          fill: "white",
+          fontSize: 16,
+        },
+      });
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Entity Relationship Diagram (ER-Diagram)</h1>
+      <p class="subtitle">ระบบยืมคืนหนังสือบนอุปกรณ์เคลื่อนที่</p>
+
+      <!-- นี่คือโค้ดวาด ER Diagram -->
+      <div class="mermaid">
+        erDiagram 
+        MEMBERS ||--o{ BORROW_RECORDS : "ทำรายการ (has)" 
+        BOOKS ||--o{ BORROW_RECORDS : "ถูกยืม (borrowed in)"
+
+        MEMBERS {
+            int id PK "รหัสสมาชิก"
+            string username "ชื่อผู้ใช้"
+            string password "รหัสผ่าน"
+            string fullname "ชื่อ-นามสกุล"
+            string email "อีเมล"
+            string phone "เบอร์โทรศัพท์"
+            string role "สิทธิ์"
+            datetime created_at "วันที่สมัคร"
+        }
+
+        BOOKS {
+            int id PK "รหัสหนังสือ"
+            string title "ชื่อหนังสือ"
+            string author "ชื่อผู้แต่ง"
+            string isbn "รหัส ISBN"
+            string category "หมวดหมู่"
+            int is_available "สถานะ"
+            datetime created_at "วันที่เพิ่มหนังสือ"
+        }
+
+        BORROW_RECORDS {
+            int id PK "รหัสการยืม"
+            int member_id FK "รหัสสมาชิกอ้างอิง"
+            int book_id FK "รหัสหนังสืออ้างอิง"
+            date borrow_date "วันที่ยืม"
+            date due_date "กำหนดคืน"
+            date return_date "วันที่คืนจริง"
+            string status "สถานะ"
+        }
+      </div>
+
+      <div class="instructions">
+        <strong>💡 เคล็ดลับ:</strong> คุณสามารถคลิกขวาที่ภาพ Diagram ด้านบน
+        แล้วเลือก "Save image as..." (บันทึกรูปภาพเป็น...)
+        เพื่อนำไปใส่ในรายงานได้เลยค่ะ ภาพจะคมชัด 100% ไม่แตกแน่นอน
+      </div>
+    </div>
+  </body>
+</html>
